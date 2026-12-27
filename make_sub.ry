@@ -1,0 +1,7 @@
+import re, pathlib
+raw = pathlib.Path("docs/keys.json").read_text(encoding="utf-8", errors="ignore")
+keys = re.findall(r'vless://[^\s"\'\\]+', raw)
+keys = [k.replace("\\u0026", "&") for k in keys]
+keys = list(dict.fromkeys(keys))
+pathlib.Path("docs/sub.txt").write_text("\n".join(keys), encoding="utf-8")
+print(f"keys: {len(keys)}")
