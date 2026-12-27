@@ -28,7 +28,7 @@ jobs:
       - name: Run checker
         run: python check_and_save.py
       - name: Make subscription
-        run: python make_sub.py
+        run: python make_sub.ry
       - name: Commit and push keys.json
         run: |
           git config user.name "github-actions[bot]"
